@@ -1,0 +1,304 @@
+// Import shared styles
+@import '../styles/index.scss';
+
+.pdf-viewer-container {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: $spacing-lg;
+  @include flex-column;
+  @include custom-scrollbar;
+}
+
+.viewer-header {
+  @include flex-between;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid $gray-200;
+}
+
+.back-button {
+  @include button-small;
+  @include button-secondary;
+}
+
+.header-info {
+  flex: 1;
+}
+
+.file-title {
+  margin: 0;
+  font-size: $font-xl;
+  color: $gray-900;
+  font-weight: $font-semibold;
+}
+
+.file-subtitle {
+  margin: $spacing-xs 0 0 0;
+  color: $gray-500;
+  font-size: $font-sm;
+  word-break: break-word;
+}
+
+.viewer-controls {
+  @include flex-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+  @include card-border;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.control-button {
+  width: 36px;
+  height: 36px;
+  @include flex-center;
+  background-color: white;
+  border: 1px solid $gray-300;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition;
+  font-size: $font-lg;
+  font-weight: $font-medium;
+  color: $gray-600;
+
+  @include button-hover;
+  @include disabled-state;
+  @include focus-visible;
+}
+
+.zoom-level {
+  min-width: 60px;
+  text-align: center;
+  font-weight: $font-medium;
+  color: $gray-600;
+  font-size: $font-sm;
+}
+
+.download-button {
+  @include button-small;
+  @include button-success;
+  @include focus-visible;
+}
+
+.pdf-document-container {
+  flex: 1;
+  @include flex-center;
+  align-items: flex-start;
+  background-color: $gray-50;
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+  overflow: auto;
+  min-height: 500px;
+  border: 1px solid $gray-200;
+  @include custom-scrollbar;
+}
+
+.react-pdf__Document {
+  display: flex;
+  justify-content: center;
+}
+
+.pdf-page {
+  box-shadow: $shadow;
+  border-radius: $border-radius-sm;
+  background-color: white;
+}
+
+.react-pdf__Page__canvas {
+  max-width: 100%;
+  height: auto !important;
+  border-radius: $border-radius-sm;
+}
+
+.loading-container {
+  @include flex-column;
+  @include flex-center;
+  gap: $spacing-md;
+  padding: $spacing-2xl;
+
+  p {
+    color: $gray-500;
+    font-weight: $font-medium;
+    font-size: $font-sm;
+  }
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(99, 102, 241, 0.2);
+  border-top-color: $primary-color;
+  border-radius: $border-radius-full;
+  animation: spin 0.6s linear infinite;
+}
+
+.page-controls {
+  @include flex-center;
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+  @include card-border;
+}
+
+.page-button {
+  @include button-small;
+  @include button-secondary;
+  @include focus-visible;
+}
+
+.page-info {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: $gray-50;
+  border-radius: $border-radius;
+  font-weight: $font-medium;
+  color: $gray-600;
+  font-size: $font-sm;
+}
+
+.current-page {
+  color: $gray-900;
+}
+
+.page-separator {
+  color: $gray-400;
+}
+
+.total-pages {
+  color: $gray-500;
+}
+
+// Mobile Responsive Styles
+@include mobile {
+  .pdf-viewer-container {
+    padding: $spacing-md;
+  }
+
+  .viewer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+  }
+
+  .back-button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .file-title {
+    font-size: 1.3rem;
+  }
+
+  .file-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .viewer-controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .zoom-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .download-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .pdf-document-container {
+    padding: $spacing-sm;
+    min-height: 400px;
+  }
+
+  .page-controls {
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  .page-button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .page-info {
+    padding: 8px 16px;
+  }
+
+  .current-page {
+    font-size: 1.1rem;
+  }
+}
+
+@include mobile-small {
+  .pdf-viewer-container {
+    padding: $spacing-sm;
+  }
+
+  .viewer-header {
+    gap: $spacing-sm;
+  }
+
+  .back-button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .file-title {
+    font-size: 1.1rem;
+  }
+
+  .control-button {
+    width: 36px;
+    height: 36px;
+    font-size: $font-base;
+  }
+
+  .zoom-level {
+    font-size: 0.85rem;
+    min-width: 50px;
+  }
+
+  .download-button {
+    padding: $spacing-sm;
+    font-size: 0.9rem;
+  }
+
+  .page-button {
+    padding: 6px 12px;
+    font-size: $font-xs;
+  }
+
+  .page-info {
+    padding: 6px 12px;
+  }
+}
+
+// Landscape orientation adjustments
+@include landscape {
+  .pdf-viewer-container {
+    padding: $spacing-sm;
+  }
+
+  .viewer-header {
+    flex-direction: row;
+    padding-bottom: $spacing-sm;
+  }
+
+  .viewer-controls {
+    flex-direction: row;
+    padding: $spacing-sm;
+  }
+
+  .pdf-document-container {
+    min-height: 300px;
+  }
+}

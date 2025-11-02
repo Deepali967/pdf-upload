@@ -1,0 +1,189 @@
+// Import shared styles
+@import '../styles/index.scss';
+
+.pdf-upload-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+  @include card;
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: $font-3xl;
+    color: $dark-gray;
+    margin-bottom: $spacing-sm;
+    font-weight: $font-bold;
+  }
+
+  p {
+    color: $medium-gray;
+    font-size: $font-base;
+  }
+}
+
+.upload-form {
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.upload-area {
+  @include border-dashed;
+  padding: $spacing-2xl $spacing-lg;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  min-height: 200px;
+  @include flex-center;
+
+  &.drag-active {
+    border-color: $primary-color;
+    background-color: $primary-light;
+  }
+
+  &.has-file {
+    border-color: $success-color;
+    border-style: solid;
+  }
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-label {
+  cursor: pointer;
+  width: 100%;
+  display: block;
+}
+
+.upload-prompt {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.upload-text {
+  font-size: $font-base;
+  color: $gray-600;
+  font-weight: $font-medium;
+  margin: 0;
+}
+
+.upload-hint {
+  font-size: $font-sm;
+  color: $gray-500;
+  margin: 0;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-lg;
+  border-radius: $border-radius-lg;
+}
+
+.file-details {
+  text-align: center;
+  flex: 1;
+}
+
+.file-name {
+  font-weight: $font-semibold;
+  color: $gray-900;
+  margin: 0 0 $spacing-xs 0;
+  word-break: break-word;
+}
+
+.file-size {
+  color: $gray-500;
+  font-size: $font-sm;
+  margin: 0;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 12px 16px;
+  background-color: $error-bg;
+  border: 1px solid $error-border;
+  border-radius: $border-radius;
+  color: $error-text;
+  font-size: $font-sm;
+}
+
+.submit-button {
+  @include button-base;
+  @include button-primary;
+
+  &:disabled {
+    @include disabled-state;
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: $border-radius-full;
+  animation: spin 0.6s linear infinite;
+}
+
+// Mobile Responsive Styles
+@include mobile {
+  .pdf-upload-container {
+    padding: $spacing-md;
+  }
+
+  .upload-header {
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+
+  .upload-area {
+    padding: $spacing-xl $spacing-md;
+    min-height: 180px;
+  }
+
+  .upload-text {
+    font-size: 0.95rem;
+  }
+
+  .upload-hint {
+    font-size: 0.85rem;
+  }
+
+  .submit-button {
+    padding: 14px 28px;
+    font-size: $font-base;
+  }
+}
+
+@include mobile-small {
+  .upload-header {
+    h1 {
+      font-size: 1.4rem;
+    }
+  }
+
+  .upload-area {
+    padding: 25px $spacing-sm;
+    min-height: 160px;
+  }
+
+  .submit-button {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+}
